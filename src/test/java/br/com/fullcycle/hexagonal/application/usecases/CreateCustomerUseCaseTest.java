@@ -1,42 +1,33 @@
 package br.com.fullcycle.hexagonal.application.usecases;
 
+import br.com.fullcycle.hexagonal.application.entities.CustomerEntity;
 import br.com.fullcycle.hexagonal.application.exceptions.ValidationException;
-import br.com.fullcycle.hexagonal.models.Customer;
-import br.com.fullcycle.hexagonal.services.CustomerService;
+import br.com.fullcycle.hexagonal.application.repositories.CustomerRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
-import java.util.Optional;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 
+@ExtendWith(MockitoExtension.class)
 public class CreateCustomerUseCaseTest {
-
 
     @Test
     @DisplayName("Deve criar um cliente")
     public void testCreate() {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
         final var createInput = new CreateCustomerUseCase.Input(expectedCPF, expectedEmail, expectedName);
 
         // when
-        final var customerService = Mockito.mock(CustomerService.class);
-        Mockito.when(customerService.findByCpf(expectedCPF)).thenReturn(Optional.empty());
-        Mockito.when(customerService.findByEmail(expectedEmail)).thenReturn(Optional.empty());
-        Mockito.when(customerService.save(any())).thenAnswer(a -> {
-            var customer = a.getArgument(0, Customer.class);
-            customer.setId(1L);
-            return customer;
-        });
+        CustomerRepository customerRepository = new InMemoryCustomerRepository();
 
-        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerService);
+        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerRepository);
         final CreateCustomerUseCase.Output output = useCase.execute(createInput);
 
         // then
@@ -51,23 +42,18 @@ public class CreateCustomerUseCaseTest {
     public void testCreateWithDuplicatedCPFShouldFail() throws Exception {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
         final var createInput = new CreateCustomerUseCase.Input(expectedCPF, expectedEmail, expectedName);
-
-        final var aCustomer = new Customer();
-        aCustomer.setId(1L);
-        aCustomer.setCpf(expectedCPF);
-        aCustomer.setEmail(expectedEmail);
-        aCustomer.setName(expectedName);
+        final var aCustomer = CustomerEntity.newCustomer(expectedName, expectedCPF, expectedEmail);
 
         // when
-        final var customerService = Mockito.mock(CustomerService.class);
-        Mockito.when(customerService.findByCpf(expectedCPF)).thenReturn(Optional.of(aCustomer));
+        CustomerRepository customerRepository = new InMemoryCustomerRepository();
+        customerRepository.create(aCustomer);
 
-        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerService);
+        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerRepository);
 
         // then
         assertThrows(ValidationException.class, () -> useCase.execute(createInput));
@@ -78,23 +64,18 @@ public class CreateCustomerUseCaseTest {
     public void testCreateWithDuplicatedEmailShouldFail() throws Exception {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
-        final var createInput = new CreateCustomerUseCase.Input(expectedCPF, expectedEmail, expectedName);
-
-        final var aCustomer = new Customer();
-        aCustomer.setId(1L);
-        aCustomer.setCpf(expectedCPF);
-        aCustomer.setEmail(expectedEmail);
-        aCustomer.setName(expectedName);
+        final var aCustomer = CustomerEntity.newCustomer(expectedName, expectedCPF, expectedEmail);
+        final var createInput = new CreateCustomerUseCase.Input("987.654.321-01", expectedEmail, expectedName);
 
         // when
-        final var customerService = Mockito.mock(CustomerService.class);
-        Mockito.when(customerService.findByEmail(expectedEmail)).thenReturn(Optional.of(aCustomer));
+        CustomerRepository customerRepository = new InMemoryCustomerRepository();
+        customerRepository.create(aCustomer);
 
-        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerService);
+        final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerRepository);
 
         // then
         assertThrows(ValidationException.class, () -> useCase.execute(createInput));

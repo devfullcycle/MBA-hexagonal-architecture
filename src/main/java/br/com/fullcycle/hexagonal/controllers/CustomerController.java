@@ -3,9 +3,7 @@ package br.com.fullcycle.hexagonal.controllers;
 import br.com.fullcycle.hexagonal.application.exceptions.ValidationException;
 import br.com.fullcycle.hexagonal.application.usecases.CreateCustomerUseCase;
 import br.com.fullcycle.hexagonal.application.usecases.GetCustomerByIdUseCase;
-import br.com.fullcycle.hexagonal.dtos.CustomerDTO;
-import br.com.fullcycle.hexagonal.services.CustomerService;
-import org.springframework.beans.factory.annotation.Autowired;
+import br.com.fullcycle.hexagonal.dtos.NewCustomerDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,19 +13,24 @@ import java.net.URI;
 @RequestMapping(value = "customers")
 public class CustomerController {
 
-    @Autowired
-    private CustomerService customerService;
+    private final CreateCustomerUseCase createCustomerUseCase;
+    private final GetCustomerByIdUseCase getCustomerByIdUseCase;
+
+    public CustomerController(CreateCustomerUseCase createCustomerUseCase,  GetCustomerByIdUseCase getCustomerByIdUseCase) {
+        this.createCustomerUseCase = createCustomerUseCase;
+        this.getCustomerByIdUseCase = getCustomerByIdUseCase;
+    }
+
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody CustomerDTO dto) {
+    public ResponseEntity<?> create(@RequestBody NewCustomerDTO dto) {
        try {
-           final CreateCustomerUseCase useCase = new CreateCustomerUseCase(customerService);
            final CreateCustomerUseCase.Input input = new CreateCustomerUseCase.Input(
-                   dto.getCpf(),
-                   dto.getEmail(),
-                   dto.getName()
+                   dto.document(),
+                   dto.email(),
+                   dto.name()
            );
-           final CreateCustomerUseCase.Output output = useCase.execute(input);
+           final CreateCustomerUseCase.Output output = createCustomerUseCase.execute(input);
 
            return ResponseEntity.created(URI.create("/customer" + output.id())).body(output);
        } catch (ValidationException e) {
@@ -37,11 +40,10 @@ public class CustomerController {
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> get(@PathVariable Long id) {
-        final GetCustomerByIdUseCase useCase = new GetCustomerByIdUseCase(customerService);
+    public ResponseEntity<?> get(@PathVariable String id) {
         final GetCustomerByIdUseCase.Input input = new GetCustomerByIdUseCase.Input(id);
 
-        return useCase.execute(input)
+        return getCustomerByIdUseCase.execute(input)
                 .map(ResponseEntity::ok)
                 .orElseGet(ResponseEntity.notFound()::build);
     }

@@ -6,10 +6,12 @@ import br.com.fullcycle.hexagonal.models.Ticket;
 import br.com.fullcycle.hexagonal.models.TicketStatus;
 import br.com.fullcycle.hexagonal.services.CustomerService;
 import br.com.fullcycle.hexagonal.services.EventService;
+import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.Objects;
 
+@Service
 public class SubscribeCustomerToEventUseCase
         extends UseCase<SubscribeCustomerToEventUseCase.Input, SubscribeCustomerToEventUseCase.Output> {
 

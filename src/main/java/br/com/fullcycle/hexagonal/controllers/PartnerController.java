@@ -3,9 +3,7 @@ package br.com.fullcycle.hexagonal.controllers;
 import br.com.fullcycle.hexagonal.application.exceptions.ValidationException;
 import br.com.fullcycle.hexagonal.application.usecases.CreatePartnerUseCase;
 import br.com.fullcycle.hexagonal.application.usecases.GetPartnerByIdUseCase;
-import br.com.fullcycle.hexagonal.dtos.PartnerDTO;
-import br.com.fullcycle.hexagonal.services.PartnerService;
-import org.springframework.beans.factory.annotation.Autowired;
+import br.com.fullcycle.hexagonal.dtos.NewPartnerDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,19 +13,23 @@ import java.net.URI;
 @RequestMapping(value = "partners")
 public class PartnerController {
 
-    @Autowired
-    private PartnerService partnerService;
+    private final CreatePartnerUseCase createPartnerUseCase;
+    private final GetPartnerByIdUseCase getPartnerByIdUseCase;
+
+    public PartnerController(CreatePartnerUseCase createPartnerUseCase, GetPartnerByIdUseCase getPartnerByIdUseCase) {
+        this.createPartnerUseCase = createPartnerUseCase;
+        this.getPartnerByIdUseCase = getPartnerByIdUseCase;
+    }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody PartnerDTO dto) {
+    public ResponseEntity<?> create(@RequestBody NewPartnerDTO dto) {
         try {
-            final CreatePartnerUseCase useCase = new CreatePartnerUseCase(partnerService);
             final CreatePartnerUseCase.Input input = new CreatePartnerUseCase.Input(
-                    dto.getCnpj(),
-                    dto.getEmail(),
-                    dto.getName()
+                    dto.document(),
+                    dto.email(),
+                    dto.email()
             );
-            final CreatePartnerUseCase.Output output = useCase.execute(input);
+            final CreatePartnerUseCase.Output output = createPartnerUseCase.execute(input);
 
             return ResponseEntity.created(URI.create("/partners" + output.id())).body(output);
         } catch (ValidationException e) {
@@ -36,11 +38,10 @@ public class PartnerController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> get(@PathVariable Long id) {
-        final GetPartnerByIdUseCase useCase = new GetPartnerByIdUseCase(partnerService);
+    public ResponseEntity<?> get(@PathVariable String id) {
         final GetPartnerByIdUseCase.Input input = new GetPartnerByIdUseCase.Input(id);
 
-        return useCase.execute(input)
+        return getPartnerByIdUseCase.execute(input)
                 .map(ResponseEntity::ok)
                 .orElseGet(ResponseEntity.notFound()::build);
     }

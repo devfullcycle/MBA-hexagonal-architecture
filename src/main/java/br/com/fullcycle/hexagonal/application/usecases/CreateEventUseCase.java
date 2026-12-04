@@ -5,10 +5,12 @@ import br.com.fullcycle.hexagonal.application.exceptions.ValidationException;
 import br.com.fullcycle.hexagonal.models.Event;
 import br.com.fullcycle.hexagonal.services.EventService;
 import br.com.fullcycle.hexagonal.services.PartnerService;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+@Service
 public class CreateEventUseCase extends UseCase<CreateEventUseCase.Input, CreateEventUseCase.Output> {
 
     private final EventService eventService;
