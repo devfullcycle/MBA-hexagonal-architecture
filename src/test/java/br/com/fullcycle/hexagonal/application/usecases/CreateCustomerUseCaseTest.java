@@ -39,7 +39,7 @@ public class CreateCustomerUseCaseTest {
 
     @Test
     @DisplayName("Não dece cadastrar um cliente com CPF duplicado")
-    public void testCreateWithDuplicatedCPFShouldFail() throws Exception {
+    public void testCreateWithDuplicatedCPFShouldFail() {
 
         // given
         final String expectedCPF = "123.456.789-01";
@@ -61,7 +61,7 @@ public class CreateCustomerUseCaseTest {
 
     @Test
     @DisplayName("Não dece cadastrar um cliente com email duplicado")
-    public void testCreateWithDuplicatedEmailShouldFail() throws Exception {
+    public void testCreateWithDuplicatedEmailShouldFail() {
 
         // given
         final String expectedCPF = "123.456.789-01";

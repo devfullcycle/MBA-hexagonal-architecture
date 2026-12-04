@@ -13,7 +13,7 @@ class GetCustomerByIdUseCaseTest {
 
     @Test
     @DisplayName("Deve obter customer pelo id")
-    public void testGetCustomerById() throws Exception {
+    public void testGetCustomerById() {
 
         // given
         final String expectedCPF = "123.456.789-01";
@@ -41,7 +41,7 @@ class GetCustomerByIdUseCaseTest {
 
     @Test
     @DisplayName("Deve obter vazio ao tentar recuperar um cliente não existente por id")
-    public void testGetCustomerByIdWithInvalidId() throws Exception {
+    public void testGetCustomerByIdWithInvalidId() {
 
         // given
         final String expectedId = UUID.randomUUID().toString();

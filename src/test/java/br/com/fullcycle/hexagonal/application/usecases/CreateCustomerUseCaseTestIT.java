@@ -8,10 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 
 public class CreateCustomerUseCaseTestIT extends IntegrationTest {
 
@@ -49,7 +46,7 @@ public class CreateCustomerUseCaseTestIT extends IntegrationTest {
 
     @Test
     @DisplayName("Não dece cadastrar um cliente com CPF duplicado")
-    public void testCreateWithDuplicatedCPFShouldFail() throws Exception {
+    public void testCreateWithDuplicatedCPFShouldFail() {
 
         // given
         final String expectedCPF = "12345678901";
