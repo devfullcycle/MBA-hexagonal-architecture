@@ -1,14 +1,15 @@
 package br.com.fullcycle.hexagonal.services;
 
-import br.com.fullcycle.hexagonal.models.Event;
-import br.com.fullcycle.hexagonal.models.Ticket;
-import br.com.fullcycle.hexagonal.repositories.EventRepository;
-import br.com.fullcycle.hexagonal.repositories.TicketRepository;
+import br.com.fullcycle.hexagonal.infra.jpa.entities.EventEntity;
+import br.com.fullcycle.hexagonal.infra.jpa.entities.TicketEntity;
+import br.com.fullcycle.hexagonal.infra.jpa.repositories.EventJpaRepository;
+import br.com.fullcycle.hexagonal.infra.jpa.repositories.TicketJpaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class EventService {
@@ -17,21 +18,21 @@ public class EventService {
     private CustomerService customerService;
 
     @Autowired
-    private EventRepository eventRepository;
+    private EventJpaRepository eventRepository;
 
     @Autowired
-    private TicketRepository ticketRepository;
+    private TicketJpaRepository ticketRepository;
 
     @Transactional
-    public Event save(Event event) {
+    public EventEntity save(EventEntity event) {
         return eventRepository.save(event);
     }
 
-    public Optional<Event> findById(Long id) {
+    public Optional<EventEntity> findById(Long id) {
         return eventRepository.findById(id);
     }
     
-    public Optional<Ticket> findTicketByEventIdAndCustomerId(Long id, Long customerId) {
+    public Optional<TicketEntity> findTicketByEventIdAndCustomerId(UUID id, UUID customerId) {
         return ticketRepository.findByEventIdAndCustomerId(id, customerId);
     }
 }

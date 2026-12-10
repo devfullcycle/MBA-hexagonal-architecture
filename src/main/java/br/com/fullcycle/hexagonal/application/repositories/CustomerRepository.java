@@ -1,19 +1,21 @@
 package br.com.fullcycle.hexagonal.application.repositories;
 
-import br.com.fullcycle.hexagonal.application.agragates.CustomerId;
-import br.com.fullcycle.hexagonal.application.entities.CustomerEntity;
+import br.com.fullcycle.hexagonal.application.domain.customer.CustomerId;
+import br.com.fullcycle.hexagonal.application.domain.customer.Customer;
+import br.com.fullcycle.hexagonal.application.domain.person.Cpf;
+import br.com.fullcycle.hexagonal.application.domain.person.Email;
 
 import java.util.Optional;
 
 public interface CustomerRepository {
 
-    Optional<CustomerEntity> customerOfId(CustomerId id);
+    Optional<Customer> customerOfId(CustomerId id);
 
-    Optional<CustomerEntity> customerOfCPF(String cpf);
+    Optional<Customer> customerOfCPF(Cpf cpf);
 
-    Optional<CustomerEntity> customerOfEmail(String email);
+    Optional<Customer> customerOfEmail(Email email);
 
-    CustomerEntity create(CustomerEntity customer);
+    Customer create(Customer customer);
 
-    CustomerEntity update(CustomerEntity customer);
+    Customer update(Customer customer);
 }

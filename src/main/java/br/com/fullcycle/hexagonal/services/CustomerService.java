@@ -1,35 +1,36 @@
 package br.com.fullcycle.hexagonal.services;
 
-import br.com.fullcycle.hexagonal.models.Customer;
-import br.com.fullcycle.hexagonal.repositories.CustomerRepository;
+import br.com.fullcycle.hexagonal.infra.jpa.entities.CustomerEntity;
+import br.com.fullcycle.hexagonal.infra.jpa.repositories.CustomerJpaRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Component
 public class CustomerService {
 
-    private final CustomerRepository repository;
+    private final CustomerJpaRepository repository;
 
-    public CustomerService(CustomerRepository repository) {
+    public CustomerService(CustomerJpaRepository repository) {
         this.repository = repository;
     }
 
     @Transactional
-    public Customer save(Customer customer) {
+    public CustomerEntity save(CustomerEntity customer) {
         return repository.save(customer);
     }
 
-    public Optional<Customer> findById(Long id) {
+    public Optional<CustomerEntity> findById(UUID id) {
         return repository.findById(id);
     }
 
-    public Optional<Customer> findByCpf(String cpf) {
+    public Optional<CustomerEntity> findByCpf(String cpf) {
         return repository.findByCpf(cpf);
     }
 
-    public Optional<Customer> findByEmail(String email) {
+    public Optional<CustomerEntity> findByEmail(String email) {
         return repository.findByEmail(email);
     }
 

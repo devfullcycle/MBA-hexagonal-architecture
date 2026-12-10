@@ -1,7 +1,7 @@
 package br.com.fullcycle.hexagonal.controllers;
 
-import br.com.fullcycle.hexagonal.dtos.NewCustomerDTO;
-import br.com.fullcycle.hexagonal.repositories.CustomerRepository;
+import br.com.fullcycle.hexagonal.infra.dtos.NewCustomerDTO;
+import br.com.fullcycle.hexagonal.infra.jpa.repositories.CustomerJpaRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.*;
 import org.mockito.Mock;
@@ -27,7 +27,7 @@ public class CustomerControllerTest {
     private ObjectMapper mapper;
 
     @Mock
-    private CustomerRepository customerRepository;
+    private CustomerJpaRepository customerRepository;
 
     @AfterEach
     void tearDown() {

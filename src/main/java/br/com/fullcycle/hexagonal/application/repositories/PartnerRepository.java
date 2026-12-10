@@ -1,19 +1,21 @@
 package br.com.fullcycle.hexagonal.application.repositories;
 
-import br.com.fullcycle.hexagonal.application.agragates.PartnerId;
-import br.com.fullcycle.hexagonal.application.entities.PartnerEntity;
+import br.com.fullcycle.hexagonal.application.domain.partner.PartnerId;
+import br.com.fullcycle.hexagonal.application.domain.partner.Partner;
+import br.com.fullcycle.hexagonal.application.domain.person.Cnpj;
+import br.com.fullcycle.hexagonal.application.domain.person.Email;
 
 import java.util.Optional;
 
 public interface PartnerRepository {
 
-    Optional<PartnerEntity> PartnerOfId(PartnerId id);
+    Optional<Partner> PartnerOfId(PartnerId id);
 
-    Optional<PartnerEntity> PartnerOfCNPJ(String cnpj);
+    Optional<Partner> PartnerOfCNPJ(Cnpj cnpj);
 
-    Optional<PartnerEntity> PartnerOfEmail(String email);
+    Optional<Partner> PartnerOfEmail(Email email);
 
-    PartnerEntity create(PartnerEntity partner);
+    Partner create(Partner partner);
 
-    PartnerEntity update(PartnerEntity partner);
+    Partner update(Partner partner);
 }
