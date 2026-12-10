@@ -9,6 +9,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class CreateCustomerUseCaseTestIT extends IntegrationTest {
@@ -29,7 +31,7 @@ public class CreateCustomerUseCaseTestIT extends IntegrationTest {
     public void testCreate() {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
@@ -50,7 +52,7 @@ public class CreateCustomerUseCaseTestIT extends IntegrationTest {
     public void testCreateWithDuplicatedCPFShouldFail() {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
@@ -68,7 +70,7 @@ public class CreateCustomerUseCaseTestIT extends IntegrationTest {
     public void testCreateWithDuplicatedEmailShouldFail() {
 
         // given
-        final String expectedCPF = "12345678901";
+        final String expectedCPF = "123.456.789-01";
         final String expectedEmail = "john.doe@gmail.com";
         final String expectedName = "John Doe";
 
@@ -83,7 +85,7 @@ public class CreateCustomerUseCaseTestIT extends IntegrationTest {
     }
 
     private void createCustomer(String cpf, String email, String name) {
-        final CustomerEntity customer = new CustomerEntity(null, name, cpf, email);
+        final CustomerEntity customer = new CustomerEntity(UUID.randomUUID(), name, cpf, email);
         repository.save(customer);
     }
 }

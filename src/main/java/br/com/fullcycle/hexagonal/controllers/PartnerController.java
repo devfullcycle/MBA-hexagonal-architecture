@@ -27,11 +27,11 @@ public class PartnerController {
             final CreatePartnerUseCase.Input input = new CreatePartnerUseCase.Input(
                     dto.document(),
                     dto.email(),
-                    dto.email()
+                    dto.name()
             );
             final CreatePartnerUseCase.Output output = createPartnerUseCase.execute(input);
 
-            return ResponseEntity.created(URI.create("/partners" + output.id())).body(output);
+            return ResponseEntity.created(URI.create("/partners/" + output.id())).body(output);
         } catch (ValidationException e) {
             return ResponseEntity.unprocessableEntity().body(e.getMessage());
         }

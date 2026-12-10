@@ -4,7 +4,6 @@ import br.com.fullcycle.hexagonal.infra.dtos.NewCustomerDTO;
 import br.com.fullcycle.hexagonal.infra.jpa.repositories.CustomerJpaRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.*;
-import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,7 +25,7 @@ public class CustomerControllerTest {
     @Autowired
     private ObjectMapper mapper;
 
-    @Mock
+    @Autowired
     private CustomerJpaRepository customerRepository;
 
     @AfterEach
@@ -35,7 +34,7 @@ public class CustomerControllerTest {
     }
 
     private final String NAME = "John Doe";
-    private final String DOCUMENT = "12345678901";
+    private final String DOCUMENT = "123.456.789-01";
     private final String EMAIL = "john.doe@gmail.com";
 
     @Test
@@ -50,13 +49,13 @@ public class CustomerControllerTest {
                 )
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.header().exists("Location"))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isNumber())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isString())
                 .andReturn().getResponse().getContentAsByteArray();
 
-        var actualResponse = mapper.readValue(result, NewCustomerDTO.class);
-        Assertions.assertEquals(customer.name(), actualResponse.name());
-        Assertions.assertEquals(customer.document(), actualResponse.document());
-        Assertions.assertEquals(customer.email(), actualResponse.email());
+        var actualResponse = mapper.readTree(result);
+        Assertions.assertEquals(customer.name(), actualResponse.get("name").asText());
+        Assertions.assertEquals(customer.document(), actualResponse.get("cpf").asText());
+        Assertions.assertEquals(customer.email(), actualResponse.get("email").asText());
     }
 
     @NonNull
@@ -79,7 +78,7 @@ public class CustomerControllerTest {
                 )
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.header().exists("Location"))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isNumber())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isString())
                 .andReturn().getResponse().getContentAsByteArray();
 
         // Tenta criar o segundo cliente com o mesmo CPF
@@ -97,7 +96,7 @@ public class CustomerControllerTest {
     public void testCreateWithDuplicatedEmailShouldFail() throws Exception {
 
         var customer = new NewCustomerDTO(NAME, DOCUMENT, EMAIL);
-        var customerSecond = new NewCustomerDTO(NAME, "12345678902", EMAIL);
+        var customerSecond = new NewCustomerDTO(NAME, "123.456.789-02", EMAIL);
 
         // Cria o primeiro cliente
         this.mvc.perform(
@@ -107,7 +106,7 @@ public class CustomerControllerTest {
                 )
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.header().exists("Location"))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isNumber())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.id").isString())
                 .andReturn().getResponse().getContentAsByteArray();
 
         // Tenta criar o segundo cliente com o mesmo email
@@ -133,7 +132,7 @@ public class CustomerControllerTest {
                 )
                 .andReturn().getResponse().getContentAsByteArray();
 
-        var customerId = mapper.readValue(createResult, NewCustomerDTO.class);
+        var customerId = mapper.readTree(createResult).get("id").asText();
 
         final var result = this.mvc.perform(
                         MockMvcRequestBuilders.get("/customers/{id}", customerId)
@@ -141,10 +140,10 @@ public class CustomerControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andReturn().getResponse().getContentAsByteArray();
 
-        var actualResponse = mapper.readValue(result, NewCustomerDTO.class);
-//        Assertions.assertEquals(customerId, result.);
-        Assertions.assertEquals(customer.name(), actualResponse.name());
-        Assertions.assertEquals(customer.document(), actualResponse.document());
-        Assertions.assertEquals(customer.email(), actualResponse.email());
+        var actualResponse = mapper.readTree(result);
+        Assertions.assertEquals(customerId, actualResponse.get("id").asText());
+        Assertions.assertEquals(customer.name(), actualResponse.get("name").asText());
+        Assertions.assertEquals(customer.document(), actualResponse.get("cpf").asText());
+        Assertions.assertEquals(customer.email(), actualResponse.get("email").asText());
     }
 }

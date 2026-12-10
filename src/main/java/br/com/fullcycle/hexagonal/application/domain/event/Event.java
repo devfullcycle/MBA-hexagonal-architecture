@@ -26,21 +26,44 @@ public class Event {
     private PartnerId partnerId;
     private final Set<EventTicket> tickets;
 
-    public Event(EventId id, String name, String date, Integer totalSpots, PartnerId partnerId) {
-        this(id);
+    public Event(
+            EventId id,
+            String name,
+            String date,
+            Integer totalSpots,
+            PartnerId partnerId,
+            Set<EventTicket> tickets) {
+        this(id, tickets);
         this.setName(name);
         this.setDate(date);
         this.setTotalSpots(totalSpots);
         this.setPartnerId(partnerId);
     }
 
-    private Event(EventId eventId) {
+    private Event(EventId eventId, Set<EventTicket> tickets) {
         this.eventId = new EventId(eventId.value());
-        this.tickets = new HashSet<>(0);
+        this.tickets = tickets != null ? tickets : new HashSet<>(0);
     }
 
     public static Event newEvent(String name, String date, Integer totalSpots, Partner partner) {
-        return new Event(EventId.unique(), name, date, totalSpots, partner.getId());
+        return new Event(EventId.unique(), name, date, totalSpots, partner.getId(), null);
+    }
+
+    public static Event restore(
+            String id,
+            String name,
+            String date,
+            int totalSpots,
+            String partnerId,
+            Set<EventTicket> collect) {
+        return new Event(
+                EventId.with(id),
+                name,
+                date,
+                totalSpots,
+                PartnerId.with(partnerId),
+                collect
+        );
     }
 
     public Ticket reserveTicket(CustomerId customerId) {

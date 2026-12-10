@@ -28,7 +28,7 @@ public class EventService {
         return eventRepository.save(event);
     }
 
-    public Optional<EventEntity> findById(Long id) {
+    public Optional<EventEntity> findById(UUID id) {
         return eventRepository.findById(id);
     }
     

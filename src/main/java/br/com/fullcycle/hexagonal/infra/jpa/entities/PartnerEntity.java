@@ -46,6 +46,6 @@ public class PartnerEntity {
 
     public Partner toPartnerDomain() {
         return new Partner(
-                PartnerId.with(id.toString()), name, cnpj, email);
+                PartnerId.with(id.toString()), name, email, cnpj);
     }
 }

@@ -13,7 +13,7 @@ public class EventTicket {
     private final CustomerId customerId;
     private int ordering;
 
-    protected EventTicket(TicketId ticketId, EventId eventId, CustomerId customerId, int ordering) {
+    public EventTicket(TicketId ticketId, EventId eventId, CustomerId customerId, int ordering) {
 
         if (eventId == null) {
             throw new ValidationException("Invalid value for EventId");

@@ -47,7 +47,7 @@ public class CustomerEntity {
 
     public Customer toCustomerDomain() {
         return new Customer(
-                CustomerId.with(this.id.toString()), this.name, this.cpf, this.email);
+                CustomerId.with(this.id.toString()), this.name, this.email, this.cpf);
     }
 
     @Override

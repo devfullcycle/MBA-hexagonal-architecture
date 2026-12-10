@@ -32,7 +32,7 @@ public class CustomerController {
            );
            final CreateCustomerUseCase.Output output = createCustomerUseCase.execute(input);
 
-           return ResponseEntity.created(URI.create("/customer" + output.id())).body(output);
+           return ResponseEntity.created(URI.create("/customers/" + output.id())).body(output);
        } catch (ValidationException e) {
            return ResponseEntity.unprocessableEntity().body(e.getMessage());
        }

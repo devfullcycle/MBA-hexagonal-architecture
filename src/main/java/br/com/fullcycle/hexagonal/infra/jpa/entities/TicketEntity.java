@@ -22,10 +22,8 @@ public class TicketEntity {
     @Id
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
     private UUID customerId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
     private UUID eventId;
 
     @Enumerated(EnumType.STRING)

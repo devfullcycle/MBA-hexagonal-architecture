@@ -44,7 +44,7 @@ public class EventController {
     public ResponseEntity<?> subscribe(@PathVariable String id, @RequestBody SubscribeDTO dto) {
         try {
             final SubscribeCustomerToEventUseCase.Input input =
-                    new SubscribeCustomerToEventUseCase.Input(id, dto.customerId());
+                    new SubscribeCustomerToEventUseCase.Input(dto.customerId(), id);
 
             final SubscribeCustomerToEventUseCase.Output output = subscribeCustomerToEventUseCase.execute(input);
 
