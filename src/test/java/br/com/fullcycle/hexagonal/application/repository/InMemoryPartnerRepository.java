@@ -52,4 +52,11 @@ public class InMemoryPartnerRepository implements PartnerRepository {
         this.partnersByEmail.put(Partner.getEmail().value(), Partner);
         return Partner;
     }
+
+    @Override
+    public void deleteAll() {
+        this.partners.clear();
+        this.partnersByCNPJ.clear();
+        this.partnersByEmail.clear();
+    }
 }

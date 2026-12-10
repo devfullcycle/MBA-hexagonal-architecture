@@ -35,4 +35,9 @@ public class EventDatabaseRepository implements EventRepository {
     public Event update(Event event) {
         return this.eventJpaRepository.save(EventEntity.of(event)).toEvent();
     }
+
+    @Override
+    public void deleteAll() {
+        this.eventJpaRepository.deleteAll();
+    }
 }

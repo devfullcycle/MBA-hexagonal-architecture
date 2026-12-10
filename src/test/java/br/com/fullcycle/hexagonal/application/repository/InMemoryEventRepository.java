@@ -32,4 +32,9 @@ public class InMemoryEventRepository implements EventRepository {
         this.events.put(event.getEventId().value(), event);
         return event;
     }
+
+    @Override
+    public void deleteAll() {
+        this.events.clear();
+    }
 }

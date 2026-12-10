@@ -52,4 +52,11 @@ public class InMemoryCustomerRepository implements CustomerRepository {
         this.customersByEmail.put(customer.getEmail().value(), customer);
         return customer;
     }
+
+    @Override
+    public void deleteAll() {
+        this.customers.clear();
+        this.customersByCPF.clear();
+        this.customersByEmail.clear();
+    }
 }

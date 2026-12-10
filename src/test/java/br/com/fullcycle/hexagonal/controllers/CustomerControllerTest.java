@@ -1,7 +1,7 @@
 package br.com.fullcycle.hexagonal.controllers;
 
 import br.com.fullcycle.hexagonal.infra.dtos.NewCustomerDTO;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.CustomerJpaRepository;
+import br.com.fullcycle.hexagonal.application.repositories.CustomerRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,9 +26,9 @@ public class CustomerControllerTest {
     private ObjectMapper mapper;
 
     @Autowired
-    private CustomerJpaRepository customerRepository;
+    private CustomerRepository customerRepository;
 
-    @AfterEach
+    @BeforeEach
     void tearDown() {
         customerRepository.deleteAll();
     }

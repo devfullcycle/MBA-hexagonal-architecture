@@ -49,4 +49,9 @@ public class CustomerDatabaseRepository implements CustomerRepository {
     public Customer update(Customer customer) {
         return this.customerJpaRepository.save(CustomerEntity.of(customer)).toCustomerDomain();
     }
+
+    @Override
+    public void deleteAll() {
+        this.customerJpaRepository.deleteAll();
+    }
 }

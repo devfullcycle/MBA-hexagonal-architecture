@@ -4,12 +4,13 @@ import br.com.fullcycle.hexagonal.infra.dtos.NewCustomerDTO;
 import br.com.fullcycle.hexagonal.infra.dtos.NewEventDTO;
 import br.com.fullcycle.hexagonal.infra.dtos.NewPartnerDTO;
 import br.com.fullcycle.hexagonal.infra.dtos.SubscribeDTO;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.CustomerJpaRepository;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.EventJpaRepository;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.PartnerJpaRepository;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.TicketJpaRepository;
+import br.com.fullcycle.hexagonal.application.repositories.CustomerRepository;
+import br.com.fullcycle.hexagonal.application.repositories.EventRepository;
+import br.com.fullcycle.hexagonal.application.repositories.PartnerRepository;
+import br.com.fullcycle.hexagonal.application.repositories.TicketRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,18 +36,18 @@ class EventControllerIntegrationTest {
     private ObjectMapper mapper;
 
     @Autowired
-    private TicketJpaRepository ticketRepository;
+    private TicketRepository ticketRepository;
 
     @Autowired
-    private EventJpaRepository eventRepository;
+    private EventRepository eventRepository;
 
     @Autowired
-    private CustomerJpaRepository customerRepository;
+    private CustomerRepository customerRepository;
 
     @Autowired
-    private PartnerJpaRepository partnerRepository;
+    private PartnerRepository partnerRepository;
 
-    @AfterEach
+    @BeforeEach
     void tearDown() {
         ticketRepository.deleteAll();
         eventRepository.deleteAll();

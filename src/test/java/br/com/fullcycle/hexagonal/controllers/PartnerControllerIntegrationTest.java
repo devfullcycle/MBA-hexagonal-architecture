@@ -1,7 +1,7 @@
 package br.com.fullcycle.hexagonal.controllers;
 
 import br.com.fullcycle.hexagonal.infra.dtos.NewPartnerDTO;
-import br.com.fullcycle.hexagonal.infra.jpa.repositories.PartnerJpaRepository;
+import br.com.fullcycle.hexagonal.application.repositories.PartnerRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -29,7 +29,7 @@ class PartnerControllerIntegrationTest {
     private ObjectMapper mapper;
 
     @Autowired
-    private PartnerJpaRepository partnerRepository;
+    private PartnerRepository partnerRepository;
 
     private static final String NAME = "John Doe";
     private static final String DOCUMENT = "12.345.678/0001-90";

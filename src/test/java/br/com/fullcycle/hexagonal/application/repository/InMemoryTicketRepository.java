@@ -32,4 +32,9 @@ public class InMemoryTicketRepository implements TicketRepository {
         this.tickets.put(ticket.getTicketId().value(), ticket);
         return ticket;
     }
+
+    @Override
+    public void deleteAll() {
+        this.tickets.clear();
+    }
 }
